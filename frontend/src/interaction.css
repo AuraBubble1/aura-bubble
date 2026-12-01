@@ -1,0 +1,640 @@
+
+/* Transitions, interaction and accessibility. */
+/* release — 190ms directional transitions, responsive no-card mode controls. */
+.ab-animated-page {
+  will-change: transform,opacity;
+  animation: abSlideInRight 190ms cubic-bezier(.2,.72,.21,1) both;
+}
+.ab-animated-page.ab-slide-left {
+  animation-name: abSlideInLeft;
+}
+@keyframes abSlideInRight {
+  from {
+    opacity: .28;
+    transform: translateX(23px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+@keyframes abSlideInLeft {
+  from {
+    opacity: .28;
+    transform: translateX(-23px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+.ab-power-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 50;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 320ms ease,visibility 0s linear 320ms;
+}
+.ab-power-overlay.active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition: opacity 320ms ease,visibility 0s;
+}
+.ab-power-overlay .ab-device-off {
+  height: 100%;
+  min-height: 100%;
+}
+.abui-boxpage {
+  min-height: 100%;
+  justify-content: center;
+  gap: clamp(10px,2.4vh,19px);
+  padding-bottom: 20px;
+}
+.abui-main {
+  overflow-y: auto;
+}
+.abui-main-card {
+  padding-block: 0;
+}
+.abui-dial {
+  width: clamp(205px,min(60vw,32vh),296px);
+}
+.ab-battery-graphic {
+  color: inherit;
+  display: block;
+  flex: none;
+}
+.ab-battery-fill {
+  transition: width .5s ease;
+}
+.ab-noise-section {
+  display: grid;
+  gap: 11px;
+  padding: 9px 0 2px;
+  min-width: 0;
+}
+.ab-noise-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  color: #8eabb5;
+  font-size: 10px;
+  letter-spacing: 1.7px;
+  font-weight: 650;
+}
+.ab-noise-heading span {
+  font-size: 11px;
+  letter-spacing: 0;
+  font-weight: 550;
+  color: #bed6d9;
+}
+.ab-noise-options {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 7px;
+  max-width: 100%;
+}
+.ab-noise-options button {
+  min-width: 0;
+  min-height: 49px;
+  text-align: center;
+  padding: 9px 5px;
+  border: 1px solid rgba(162,197,209,.15);
+  border-radius: 13px;
+  background: rgba(134,161,175,.05);
+  color: #a2b4bf;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  transition: color .16s,border-color .16s,background .16s;
+}
+.ab-noise-options button strong {
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.ab-noise-options button small {
+  font-size: 8px;
+  letter-spacing: -.05px;
+  line-height: 1.15;
+  opacity: .8;
+}
+.ab-noise-options button.active {
+  color: #d7f4f6;
+  border-color: rgba(115,199,215,.54);
+  background: rgba(87,157,176,.16);
+}
+.ab-noise-options button:disabled {
+  opacity: .5;
+}
+.ab-home-timer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 11px;
+  color: #9dbfc6;
+  font-variant-numeric: tabular-nums;
+}
+.ab-comparison {
+  display: grid;
+  gap: 9px;
+  font-size: 11px;
+}
+.ab-comparison button {
+  background: transparent;
+  color: #8ac6d5;
+  border: 1px solid rgba(127,194,204,.28);
+  border-radius: 18px;
+  padding: 8px 12px;
+  font-size: 11px;
+  text-align: center;
+}
+.ab-comparison small {
+  font-size: 10px;
+  color: #8aa2ad;
+  text-align: center;
+}
+.ab-comparison-progress,.ab-compare-range {
+  height: 8px;
+  overflow: hidden;
+  border-radius: 8px;
+  background: rgba(110,147,165,.19);
+}
+.ab-comparison-progress span,.ab-compare-range span {
+  height: 100%;
+  display: block;
+  border-radius: 8px;
+  background: linear-gradient(90deg,#6d9cbb,#8ac8c5);
+  transition: width .1s ease;
+}
+.ab-compare-result {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+.ab-compare-result strong {
+  font-size: 21px;
+  font-weight: 510;
+  color: #bce8e9;
+  font-variant-numeric: tabular-nums;
+}
+.ab-compare-result span {
+  font-size: 10px;
+  color: #9aacb4;
+  text-align: right;
+}
+.ab-smart-mode {
+  gap: 16px;
+}
+.ab-smart-option .switch-row {
+  padding-left: 0;
+  padding-right: 0;
+}
+.ab-animated-page .abui-mode-list {
+  margin-top: 0;
+}
+html.ab-theme-light,html.ab-theme-light body,html.ab-theme-light #root {
+  background: #dce3e8!important;
+}
+html.ab-theme-light .abui-shell {
+  background: radial-gradient(ellipse 82% 68% at 50% 48%,rgba(115,158,175,.10),transparent 76%),linear-gradient(165deg,#e5eaed,#dce4e8 55%,#e0e6e9);
+  color: #263b4b;
+}
+html.ab-theme-light .abui-header {
+  border-bottom-color: rgba(48,80,97,.12);
+}
+html.ab-theme-light .abui-dial {
+  background: radial-gradient(circle at 45% 37%,#edf1f3 0%,#dce6e9 50%,#d6e0e5 73%,transparent 75%);
+  box-shadow: 0 15px 35px rgba(35,76,105,.10);
+}
+html.ab-theme-light .abui-nav {
+  background: rgba(225,233,237,.95);
+  border-top-color: rgba(48,82,100,.16);
+}
+html.ab-theme-light .ab-noise-heading {
+  color: #678898;
+}
+html.ab-theme-light .ab-noise-heading span {
+  color: #356b82;
+}
+html.ab-theme-light .ab-noise-options button {
+  background: rgba(255,255,255,.24);
+  color: #4e7181;
+  border-color: rgba(69,112,133,.17);
+}
+html.ab-theme-light .ab-noise-options button.active {
+  background: rgba(92,154,179,.19);
+  color: #2b627b;
+  border-color: rgba(50,128,162,.43);
+}
+html.ab-theme-light .ab-home-timer {
+  color: #486d7e;
+}
+html.ab-theme-light .ab-comparison button {
+  color: #356f86;
+  border-color: rgba(70,126,156,.27);
+}
+html.ab-theme-light .ab-comparison small,html.ab-theme-light .ab-compare-result span {
+  color: #597c8d;
+}
+html.ab-theme-light .ab-compare-result strong {
+  color: #39748f;
+}
+@media(min-height:830px) {
+  .abui-boxpage {
+    gap: clamp(14px,2.3vh,24px);
+  }
+}
+@media(max-height:740px) {
+  .abui-boxpage {
+    gap: 8px;
+    justify-content: flex-start;
+  }
+  .abui-dial {
+    width: min(55vw,31vh,250px);
+  }
+  .abui-phone {
+    gap: 8px;
+  }
+  .ab-noise-options button {
+    min-height: 41px;
+    padding: 6px 4px;
+  }
+}
+@media(max-width:360px) {
+  .ab-noise-options {
+    gap: 5px;
+  }
+  .ab-noise-options button strong {
+    font-size: 10px;
+  }
+  .ab-noise-options button small {
+    font-size: 7px;
+  }
+  .abui-page {
+    padding-inline: 17px;
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  .ab-animated-page {
+    animation: none!important;
+  }
+  .ab-power-overlay {
+    transition: none!important;
+  }
+  .ab-battery-fill {
+    transition: none!important;
+  }
+}
+/* AuraBubble interface — readability and device-sized layout refinements.
+   Keep the existing dark palette unchanged outside the Smart detail page. */
+.abui-main {
+  overflow-x: clip;
+  overscroll-behavior-x: none;
+}
+.abui-page {
+  min-width: 0;
+  max-width: 100%;
+}
+.ab-animated-page {
+  overflow-x: clip;
+}
+.abui-modepage:not(.ab-mode-detail),.abui-morepage {
+  min-height: 100%;
+  box-sizing: border-box;
+  overflow-y: clip;
+  overflow-x: clip;
+}
+.abui-modepage:not(.ab-mode-detail) {
+  gap: 8px;
+  padding-top: 16px;
+  padding-bottom: 15px;
+}
+.abui-modepage:not(.ab-mode-detail) h1 {
+  margin: 0 0 2px;
+  font-size: 29px;
+  line-height: 1.1;
+  flex: none;
+}
+.abui-modepage:not(.ab-mode-detail) .abui-mode-list {
+  display: grid;
+  flex: 1;
+  min-height: 0;
+  grid-template-rows: repeat(6,minmax(0,1fr));
+  gap: 0;
+  margin-top: 0;
+}
+.abui-modepage:not(.ab-mode-detail) .abui-mode {
+  padding: 7px 2px;
+  min-height: 0;
+  grid-template-columns: 39px minmax(0,1fr) 24px;
+}
+.abui-modepage:not(.ab-mode-detail) .abui-mode span:nth-child(2) {
+  min-width: 0;
+}
+.abui-modepage:not(.ab-mode-detail) .abui-mode small {
+  font-size: 11px;
+  line-height: 1.25;
+}
+.abui-morepage {
+  justify-content: center;
+  gap: 20px;
+}
+.abui-morepage h1 {
+  margin: 0 0 8px;
+}
+.abui-boxpage {
+  min-height: 100%;
+  justify-content: center;
+  padding-block: clamp(16px,3.4vh,28px);
+  gap: clamp(11px,2.3vh,20px);
+}
+.abui-boxpage .abui-main-card {
+  padding-block: 0;
+}
+.abui-boxpage .abui-dial {
+  width: clamp(202px,min(61vw,31vh),296px);
+}
+/* Smart: understated structured rows, not a dashboard of floating cards. */
+.ab-smart-mode {
+  gap: 13px;
+  padding-top: 12px;
+}
+.ab-smart-hero {
+  display: grid;
+  gap: 5px;
+}
+.ab-smart-hero h2 {
+  margin: 0;
+  font-size: 15px;
+}
+.ab-smart-hero .abui-note {
+  max-width: 32em;
+  line-height: 1.45;
+}
+.ab-smart-status-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 16px;
+}
+.ab-smart-status-grid > div {
+  min-width: 0;
+  padding: 8px 0 13px;
+  border-bottom: 1px solid rgba(154,196,207,.20);
+}
+.ab-smart-status-grid span {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 10px;
+  font-weight: 550;
+  letter-spacing: 1.1px;
+  text-transform: uppercase;
+  color: #9aafba;
+}
+.ab-smart-status-grid strong {
+  display: block;
+  color: #dcebf0;
+  font-size: 13px;
+  line-height: 1.3;
+  font-weight: 580;
+  overflow-wrap: anywhere;
+}
+.ab-smart-mode .abui-action {
+  margin-top: 2px;
+}
+.ab-smart-card {
+  border-top: 1px solid rgba(154,196,207,.15);
+  padding: 13px 0 0;
+}
+.ab-smart-card .switch-row {
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+.ab-smart-card .abui-note {
+  margin: 9px 2px 0;
+}
+/* Dynamic logo handoff between the power view and the top bar. */
+.ab-logo-flight {
+  position: absolute;
+  pointer-events: none;
+  z-index: 70;
+  opacity: 0;
+  transform-origin: top left;
+}
+.ab-logo-flight .ab-logo-flight-wordmark {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+.ab-logo-flight.is-moving {
+  animation: abLogoMove 570ms cubic-bezier(.25,.73,.17,1) both;
+}
+.abui-shell.ab-logo-moving .abui-brand .ab-complete-wordmark,
+.abui-shell.ab-logo-moving .ab-off-wordmark {
+  opacity: 0;
+}
+@keyframes abLogoMove {
+  0% {
+    opacity: 1;
+    transform: translate3d(0,0,0) scale(1,1);
+  }
+  93% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--ab-flight-dx),var(--ab-flight-dy),0) scale(var(--ab-flight-sx),var(--ab-flight-sy));
+  }
+}
+/* Light mode: neutral steel-gray instead of washed-out translucent whites. */
+html.ab-theme-light,html.ab-theme-light body,html.ab-theme-light #root {
+  background: #d8e0e5!important;
+  color: #243d4e;
+}
+html.ab-theme-light .abui-shell {
+  background: radial-gradient(ellipse 78% 62% at 48% 43%,rgba(113,162,178,.13),transparent 75%),linear-gradient(165deg,#e5ecf0 0%,#d8e1e6 59%,#dce5e9 100%);
+  color: #243d4e;
+}
+html.ab-theme-light .abui-header {
+  border-bottom-color: rgba(48,84,104,.16);
+}
+html.ab-theme-light .abui-page h1,html.ab-theme-light .ab-home-heading,html.ab-theme-light .abui-extra h2,html.ab-theme-light .abui-morepage h2 {
+  color: #203d51;
+}
+html.ab-theme-light .ab-home-mode,html.ab-theme-light .abui-note,html.ab-theme-light .abui-data-row {
+  color: #526d7e;
+}
+html.ab-theme-light .abui-card-top,html.ab-theme-light .ab-noise-heading {
+  color: #527588;
+}
+html.ab-theme-light .abui-dial {
+  background: radial-gradient(circle at 49% 39%,#eef3f6,#dfe9ed 53%,#d5e1e6 74%,transparent 75%);
+  box-shadow: 0 18px 42px rgba(46,80,103,.14);
+}
+html.ab-theme-light .abui-dial-svg circle:first-of-type {
+  stroke: rgba(55,103,128,.21);
+}
+html.ab-theme-light .abui-dial-inner strong {
+  color: #244b64;
+}
+html.ab-theme-light .abui-dial-inner strong span,html.ab-theme-light .abui-dial-inner small {
+  color: #628296;
+}
+html.ab-theme-light .abui-toggle:not(.on) {
+  color: #4a6b80;
+  border-color: rgba(57,110,135,.28);
+  background: linear-gradient(#f9fcfd,#e9f1f5);
+}
+html.ab-theme-light .abui-phone-copy strong,html.ab-theme-light .abui-mode strong,html.ab-theme-light .abui-data-row strong {
+  color: #24485c;
+}
+html.ab-theme-light .abui-phone-copy small {
+  color: #587789;
+}
+html.ab-theme-light .abui-phone-icon {
+  color: #397b95;
+  border-color: rgba(70,119,143,.30);
+  background: rgba(255,255,255,.26);
+}
+html.ab-theme-light .abui-phone-switch {
+  background: rgba(255,255,255,.64);
+  color: #286c86;
+  border-color: rgba(57,111,137,.33);
+}
+html.ab-theme-light .abui-phone-switch.active {
+  background: #d9edf1;
+  color: #235d77;
+}
+html.ab-theme-light .abui-levels {
+  height: 9px;
+}
+html.ab-theme-light .abui-levels span {
+  background: #bfcfd7;
+  box-shadow: inset 0 0 0 1px rgba(56,100,122,.13);
+}
+html.ab-theme-light .abui-levels span.lit {
+  background: linear-gradient(110deg,#70b3bf,#4a81a4);
+  box-shadow: none;
+}
+html.ab-theme-light .ab-comparison-progress,html.ab-theme-light .ab-compare-range {
+  background: #bfcdd5;
+}
+html.ab-theme-light .ab-comparison button {
+  color: #236783;
+  border-color: rgba(53,108,135,.37);
+  background: rgba(255,255,255,.45);
+}
+html.ab-theme-light .ab-comparison small,html.ab-theme-light .ab-compare-result span {
+  color: #466b7e;
+}
+html.ab-theme-light .ab-compare-result strong {
+  color: #2c6a87;
+}
+html.ab-theme-light .ab-noise-heading span {
+  color: #2d627b;
+}
+html.ab-theme-light .ab-noise-options button {
+  background: rgba(255,255,255,.40);
+  color: #3c6378;
+  border-color: rgba(64,113,138,.28);
+}
+html.ab-theme-light .ab-noise-options button small {
+  color: #587b8e;
+  opacity: 1;
+}
+html.ab-theme-light .ab-noise-options button.active {
+  background: rgba(92,151,178,.22);
+  border-color: rgba(46,117,151,.52);
+  color: #255a74;
+}
+html.ab-theme-light .abui-mode {
+  border-bottom-color: rgba(46,86,109,.19);
+}
+html.ab-theme-light .abui-mode small {
+  color: #587a8b;
+}
+html.ab-theme-light .abui-mode-icon {
+  color: #3f7692;
+  border-color: rgba(57,115,143,.27);
+}
+html.ab-theme-light .abui-nav {
+  background: rgba(222,232,237,.97);
+  border-top-color: rgba(44,82,105,.16);
+}
+html.ab-theme-light .abui-nav button {
+  color: #627d8d;
+}
+html.ab-theme-light .abui-nav button.active {
+  color: #2a6791;
+}
+html.ab-theme-light .ab-smart-status-grid > div {
+  border-bottom-color: rgba(52,92,116,.25);
+}
+html.ab-theme-light .ab-smart-status-grid span {
+  color: #55778a;
+}
+html.ab-theme-light .ab-smart-status-grid strong {
+  color: #244a60;
+}
+html.ab-theme-light .ab-smart-card {
+  border-top-color: rgba(52,92,116,.22);
+}
+@media(max-height:735px) {
+  .abui-modepage:not(.ab-mode-detail) {
+    padding-top: 8px;
+    padding-bottom: 8px;
+    gap: 4px;
+  }
+  .abui-modepage:not(.ab-mode-detail) h1 {
+    font-size: 25px;
+    margin-bottom: 0;
+  }
+  .abui-modepage:not(.ab-mode-detail) .abui-mode {
+    padding-block: 4px;
+    grid-template-columns: 34px minmax(0,1fr) 24px;
+    gap: 10px;
+  }
+  .abui-modepage:not(.ab-mode-detail) .abui-mode-icon {
+    width: 32px;
+    height: 32px;
+  }
+  .abui-modepage:not(.ab-mode-detail) .abui-mode strong {
+    font-size: 12px;
+  }
+  .abui-modepage:not(.ab-mode-detail) .abui-mode small {
+    font-size: 10px;
+  }
+  .abui-morepage {
+    gap: 9px;
+  }
+  .abui-boxpage {
+    gap: 8px;
+  }
+}
+@media(max-height:620px) {
+  /* Short screens retain access to every control instead of clipping content. */
+  .abui-modepage.ab-mode-detail {
+    overflow-y: auto;
+  }
+  .abui-modepage:not(.ab-mode-detail) .abui-mode small {
+    display: none;
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  .ab-logo-flight {
+    display: none!important;
+  }
+  .abui-shell.ab-logo-moving .abui-brand .ab-complete-wordmark, .abui-shell.ab-logo-moving .ab-off-wordmark {
+    opacity: 1;
+  }
+}

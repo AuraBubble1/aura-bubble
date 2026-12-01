@@ -1,0 +1,8 @@
+[Unit]
+Description=AuraBubble administrator-requested application restart
+
+[Service]
+Type=oneshot
+# Do not terminate the API process before it acknowledges the request.
+ExecStartPre=/usr/bin/sleep 2
+ExecStart=/usr/bin/systemctl --no-block restart aurabubble-api.service

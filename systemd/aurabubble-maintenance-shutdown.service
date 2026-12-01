@@ -1,0 +1,8 @@
+[Unit]
+Description=AuraBubble administrator-requested safe Raspberry Pi shutdown
+
+[Service]
+Type=oneshot
+# Give the HTTP handler time to respond before poweroff starts.
+ExecStartPre=/usr/bin/sleep 2
+ExecStart=/usr/bin/systemctl --no-block poweroff

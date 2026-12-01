@@ -1,0 +1,604 @@
+
+/* Mobile containment, administrator appearance and responsive detail. */
+/* release — fixed-width Modes/More, larger dial, explicit stereo output controls. */
+html,html body,html #root {
+  width: 100%;
+  max-width: 100vw;
+  overflow-x: hidden;
+  overscroll-behavior-x: none;
+}
+.abui-shell,.abui-header,.abui-main,.abui-nav {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: hidden;
+}
+.abui-main {
+  overflow-y: auto;
+  overscroll-behavior-x: none;
+  touch-action: pan-y;
+}
+/* On the two simple top-level pages neither vertical nor lateral scrolling is needed. */
+.abui-main:has(> .abui-modepage:not(.ab-mode-detail)),
+.abui-main:has(> .abui-morepage) {
+  overflow: hidden!important;
+}
+.abui-modepage:not(.ab-mode-detail),.abui-morepage {
+  width: calc(100% - 30px)!important;
+  max-width: calc(100% - 30px)!important;
+  margin-inline: 15px;
+  padding-inline: 12px!important;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden!important;
+  overscroll-behavior: none;
+  touch-action: pan-y;
+}
+.abui-modepage .abui-mode-list,.abui-morepage .abui-info-card {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow: hidden;
+}
+.abui-modepage .abui-mode {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+.abui-modepage .abui-mode strong,.abui-modepage .abui-mode small {
+  overflow-wrap: anywhere;
+}
+.abui-modepage .abui-mode span:nth-child(2),.abui-morepage .abui-info-card {
+  min-width: 0;
+}
+.abui-morepage .ab-theme-options {
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  max-width: 100%;
+}
+.abui-morepage .ab-theme-options button {
+  min-width: 0;
+  max-width: 100%;
+}
+.abui-morepage .abui-data-row {
+  min-width: 0;
+  gap: 7px;
+}
+.abui-morepage .abui-data-row>* {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.abui-boxpage .abui-dial {
+  width: clamp(242px,min(76vw,38vh),334px);
+}
+@media(max-height:750px) {
+  .abui-boxpage .abui-dial {
+    width: clamp(216px,min(70vw,35vh),287px);
+  }
+}
+@media(max-height:630px) {
+  .abui-boxpage .abui-dial {
+    width: clamp(200px,min(64vw,32vh),249px);
+  }
+}
+@media(max-width:355px) {
+  .abui-boxpage .abui-dial {
+    width: min(74vw,287px);
+  }
+}
+.ab-admin-routing {
+  display: grid;
+  gap: 12px;
+}
+.ab-routing-channels {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 12px;
+}
+.ab-routing-channels div {
+  min-width: 0;
+  border: 1px solid rgba(88,130,150,.22);
+  border-radius: 13px;
+  padding: 12px;
+}
+.ab-routing-channels span {
+  display: block;
+  color: #688b9e;
+  font-size: 10px;
+  letter-spacing: 1.1px;
+  margin-bottom: 4px;
+}
+.ab-routing-channels strong {
+  color: #2b5770;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.ab-route-swap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 42px;
+}
+html.ab-theme-dark .ab-routing-channels div {
+  border-color: rgba(150,190,200,.20);
+}
+html.ab-theme-dark .ab-routing-channels span {
+  color: #90aab7;
+}
+html.ab-theme-dark .ab-routing-channels strong {
+  color: #e1f0f2;
+}
+/* release: true mobile Admin accordion, independently scrollable and usable.
+   Previous grid rows collapsed to headline height and hid form controls. */
+.abui-main.abui-main-admin {
+  display: block!important;
+  overflow-y: auto!important;
+  overflow-x: hidden!important;
+  min-height: 0;
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
+}
+.abui-admin-page {
+  height: auto!important;
+  min-height: 100%;
+  overflow: visible!important;
+  padding: 14px 16px 36px;
+}
+.abui-admin-page .aura-admin-page {
+  height: auto!important;
+  min-height: 0!important;
+  overflow: visible!important;
+  display: block!important;
+  padding-bottom: 16px;
+}
+.abui-admin-page .aura-admin-scroll {
+  display: flex!important;
+  flex-direction: column!important;
+  align-items: stretch;
+  overflow: visible!important;
+  height: auto!important;
+  max-height: none!important;
+  min-height: 0!important;
+  gap: 12px!important;
+  padding-bottom: 24px;
+}
+.abui-admin-page details.aura-admin-card {
+  display: block!important;
+  flex: 0 0 auto!important;
+  max-height: none!important;
+  height: auto!important;
+  min-height: 0!important;
+  overflow: visible!important;
+  box-sizing: border-box;
+  padding: 0 16px!important;
+  margin: 0!important;
+  border-radius: 19px;
+}
+.abui-admin-page details.aura-admin-card[open] {
+  padding-bottom: 18px!important;
+}
+.abui-admin-page details.aura-admin-card summary {
+  display: list-item;
+  cursor: pointer;
+  list-style: none;
+  position: relative;
+  padding: 17px 24px 17px 2px;
+  color: #284d63;
+  font-size: 15px;
+  line-height: 1.35;
+  font-weight: 660;
+}
+.abui-admin-page details.aura-admin-card summary::-webkit-details-marker {
+  display: none;
+}
+.abui-admin-page details.aura-admin-card summary::after {
+  content: '+';
+  position: absolute;
+  right: 2px;
+  top: 14px;
+  font-size: 22px;
+  line-height: 1;
+  color: #5b8498;
+  font-weight: 350;
+}
+.abui-admin-page details.aura-admin-card[open] summary::after {
+  content: '−';
+}
+.abui-admin-page details.aura-admin-card[open]>*:not(summary) {
+  margin-top: 13px;
+  max-width: 100%;
+}
+.abui-admin-page details.aura-admin-card p {
+  color: #58768a;
+  line-height: 1.5;
+  font-size: 12px;
+}
+.abui-admin-page details.aura-admin-card button {
+  min-height: 39px;
+}
+.abui-admin-page details.aura-admin-card input,.abui-admin-page details.aura-admin-card select {
+  max-width: 100%;
+}
+.abui-admin-page details.aura-admin-card .range-group {
+  padding: 8px 0;
+}
+.abui-admin-page .aura-admin-segment {
+  grid-template-columns: repeat(2,minmax(0,1fr));
+}
+.ab-contact-choice {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 9px;
+}
+.ab-contact-choice button {
+  border: 1px solid rgba(78,126,149,.24);
+  border-radius: 12px;
+  background: rgba(177,201,214,.20);
+  color: #315b71;
+  font-size: 12px;
+  padding: 10px 6px;
+}
+.ab-contact-choice button.selected {
+  background: #b5d5e2;
+  border-color: #5799b6;
+  color: #1b506e;
+  font-weight: 700;
+}
+html.ab-theme-dark .abui-admin-page details.aura-admin-card {
+  background: #1e2b33;
+  border: 1px solid rgba(156,193,207,.16);
+}
+html.ab-theme-dark .abui-admin-page details.aura-admin-card summary {
+  color: #d9edf3;
+}
+html.ab-theme-dark .abui-admin-page details.aura-admin-card summary::after {
+  color: #8bbccc;
+}
+html.ab-theme-dark .abui-admin-page details.aura-admin-card p {
+  color: #b0c5cc;
+}
+html.ab-theme-dark .ab-contact-choice button {
+  background: #263943;
+  color: #c1dfe7;
+  border-color: rgba(163,206,216,.24);
+}
+html.ab-theme-dark .ab-contact-choice button.selected {
+  background: #315a6e;
+  border-color: #7ac7da;
+  color: #f0fcff;
+}
+/* Smart: small, tactile 1 dB stepper in Modes, not in the Admin lab. */
+.ab-smart-threshold {
+  border-top: 1px solid rgba(131,170,185,.19);
+  padding-top: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.ab-smart-threshold-label {
+  font-size: 12px;
+  line-height: 1.3;
+  color: #bed1da;
+}
+.ab-stepper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+}
+.ab-stepper button {
+  border: 1px solid rgba(150,199,213,.26);
+  border-radius: 50%;
+  background: rgba(96,139,158,.15);
+  color: #e0f1f6;
+  font-size: 20px;
+  line-height: 1;
+  width: 39px;
+  height: 39px;
+  display: grid;
+  place-items: center;
+  touch-action: manipulation;
+}
+.ab-stepper output {
+  font-variant-numeric: tabular-nums;
+  min-width: 69px;
+  text-align: center;
+  font-weight: 650;
+  color: #e5f4f8;
+  font-size: 17px;
+}
+.ab-stepper output small {
+  font-weight: 450;
+  font-size: 12px;
+  color: #91b6c5;
+}
+.ab-stepper button:disabled {
+  opacity: .4;
+}
+html.ab-theme-light .ab-smart-threshold {
+  border-color: rgba(54,100,128,.18);
+}
+html.ab-theme-light .ab-smart-threshold-label {
+  color: #385e73;
+}
+html.ab-theme-light .ab-stepper button {
+  color: #315e79;
+  background: rgba(255,255,255,.5);
+  border-color: rgba(55,106,132,.27);
+}
+html.ab-theme-light .ab-stepper output {
+  color: #284e68;
+}
+html.ab-theme-light .ab-stepper output small {
+  color: #648797;
+}
+@media(max-width:360px) {
+  .ab-smart-threshold {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .ab-stepper {
+    justify-content: center;
+  }
+}
+/* release touch stepper: prevent long-press text selection and context menus. */
+.ab-stepper button {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  transition: transform 100ms ease,background 140ms ease;
+}
+.ab-stepper button:active:not(:disabled) {
+  transform: scale(.94);
+}
+/* Final responsive layout: larger mode targets without horizontal scrolling. */
+.abui-shell,
+.abui-main,
+.abui-page,
+.abui-mode-list,
+.abui-mode,
+.abui-morepage,
+.abui-info-card {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.abui-shell,
+.abui-main {
+  overflow-x: clip !important;
+}
+/* Short screens may scroll vertically, never sideways. */
+.abui-main.abui-main-scrollable {
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  overscroll-behavior-x: none;
+  touch-action: pan-y;
+}
+.abui-modepage,
+.abui-morepage {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin-inline: 0 !important;
+  padding-inline: clamp(18px, 5vw, 28px) !important;
+  overflow-x: clip !important;
+  overflow-y: visible !important;
+  min-height: auto;
+}
+.abui-mode-list {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.abui-mode {
+  width: 100%;
+  max-width: 100%;
+  min-height: 93px;
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 24px;
+  gap: 14px;
+  padding: 17px 3px;
+  overflow: hidden;
+  text-align: left;
+  align-items: center;
+}
+.abui-mode > span:nth-child(2) {
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+}
+.abui-mode strong,
+.abui-mode small {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: normal;
+  hyphens: auto;
+}
+.abui-mode strong {
+  font-size: 15px;
+  line-height: 1.25;
+}
+.abui-mode small {
+  font-size: 12px;
+  line-height: 1.42;
+  margin-top: 5px;
+}
+.abui-mode-icon {
+  width: 42px;
+  height: 42px;
+}
+.abui-morepage .abui-info-card,
+.abui-morepage .abui-data-row,
+.abui-morepage .ab-theme-options {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+/* Use a consistent page background in the separate administrator interface. */
+html.ab-theme-dark .abui-main-admin,
+html.ab-theme-dark .abui-admin-page,
+html.ab-theme-dark .abui-admin-page .aura-admin-page,
+html.ab-theme-dark .abui-admin-page .aura-admin-scroll {
+  background: #10191f !important;
+  color: #dfecf1;
+}
+html.ab-theme-light .abui-main-admin,
+html.ab-theme-light .abui-admin-page,
+html.ab-theme-light .abui-admin-page .aura-admin-page,
+html.ab-theme-light .abui-admin-page .aura-admin-scroll {
+  background: #dfe6ea !important;
+  color: #28465b;
+}
+html.ab-theme-dark .abui-admin-page .abui-back {
+  color: #b3d6e1;
+  background: #21333e;
+}
+html.ab-theme-dark .abui-admin-page .page-title h1,
+html.ab-theme-dark .abui-admin-page h1,
+html.ab-theme-dark .abui-admin-page h2,
+html.ab-theme-dark .abui-admin-page h3,
+html.ab-theme-dark .abui-admin-page label,
+html.ab-theme-dark .abui-admin-page .range-label {
+  color: #edf5f7;
+}
+html.ab-theme-dark .abui-admin-page .aura-admin-card,
+html.ab-theme-dark .abui-admin-page .aura-admin-login {
+  background: #1d2a33 !important;
+  border: 1px solid #334957;
+  color: #e4eff2;
+}
+html.ab-theme-dark .abui-admin-page input,
+html.ab-theme-dark .abui-admin-page select,
+html.ab-theme-dark .abui-admin-page textarea,
+html.ab-theme-dark .abui-admin-page .aura-admin-segment button {
+  background: #13222b;
+  color: #edf5f7;
+  border: 1px solid #3e5663;
+}
+html.ab-theme-dark .abui-admin-page input:focus-visible,
+html.ab-theme-dark .abui-admin-page select:focus-visible {
+  outline: 2px solid #83bed2;
+  outline-offset: 2px;
+}
+html.ab-theme-dark .abui-admin-page p,
+html.ab-theme-dark .abui-admin-page small,
+html.ab-theme-dark .abui-admin-page .aura-admin-field,
+html.ab-theme-dark .abui-admin-page .range-label output {
+  color: #b2c9d1;
+}
+html.ab-theme-light .abui-admin-page .aura-admin-card,
+html.ab-theme-light .abui-admin-page .aura-admin-login {
+  background: #eef3f5;
+  border-color: #becfd7;
+}
+/* Layout remains usable on compact phones, including long translations. */
+@media (max-width: 380px) {
+  .abui-mode {
+    grid-template-columns: 38px minmax(0, 1fr) 20px;
+    gap: 10px;
+    min-height: 88px;
+  }
+  .abui-mode-icon {
+    width: 37px;
+    height: 37px;
+  }
+  .abui-mode small {
+    font-size: 11.5px;
+  }
+}
+
+/* Administrator maintenance controls: never rendered in the public app. */
+.ab-maintenance-actions {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin: 14px 0;
+}
+
+.ab-maintenance-actions .aura-secondary-button,
+.ab-maintenance-dialog-actions .aura-secondary-button {
+  width: 100%;
+  min-height: 46px;
+  white-space: normal;
+}
+
+.ab-maintenance-danger {
+  border-color: #b57972 !important;
+  color: #a94e4a !important;
+}
+
+.ab-maintenance-result {
+  font-weight: 600;
+}
+
+.ab-maintenance-backdrop {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(10, 20, 27, .72);
+}
+
+.ab-maintenance-dialog {
+  display: grid;
+  gap: 12px;
+  width: min(100%, 430px);
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
+  padding: 22px;
+  border: 1px solid var(--ab-line, #80929e);
+  border-radius: 20px;
+  background: #e2eaf0;
+  color: #243e52;
+  box-shadow: 0 16px 56px rgba(0, 0, 0, .25);
+}
+
+.ab-maintenance-dialog h3 { margin: 0; }
+.ab-maintenance-dialog p { margin: 0; line-height: 1.5; }
+.ab-maintenance-dialog label { font-size: 13px; font-weight: 600; }
+.ab-maintenance-dialog input {
+  width: 100%;
+  min-height: 42px;
+  padding: 9px 12px;
+  border: 1px solid #8199a7;
+  border-radius: 10px;
+  background: #f9fbfc;
+  color: #20394d;
+}
+
+.ab-maintenance-dialog-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  padding-top: 6px;
+}
+
+html.ab-theme-dark .ab-maintenance-dialog {
+  background: #18242b;
+  color: #e4eef1;
+  border-color: #526877;
+}
+
+html.ab-theme-dark .ab-maintenance-dialog input {
+  background: #263640;
+  color: #e8f2f4;
+  border-color: #587180;
+}
+
+html.ab-theme-dark .ab-maintenance-danger { color: #e9aaa4 !important; }
+
+/* Global disturbance readout is outside the scrolling page, above navigation. */
+.ab-disturbance-status {
+    flex: none; display: flex; justify-content: center; align-items: center;
+    gap: 8px; min-width: 0; padding: 6px 16px 8px;
+    color: #a9bac4; font-size: 12px; text-align: center;
+}
+.ab-disturbance-status strong { color: inherit; font-weight: 650; overflow-wrap: anywhere; }
+html.ab-theme-light .ab-disturbance-status { color: #34566b; }

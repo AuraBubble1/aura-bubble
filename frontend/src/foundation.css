@@ -1,0 +1,610 @@
+
+/* Core layout and common component styles. */
+/* AuraBubble interface — quiet, tactile mobile interface; original logo retained. */
+:root {
+  --ab-ink: #263a4b;
+  --ab-muted: #84949b;
+  --ab-blue: #326da5;
+  --ab-teal: #72c4b8;
+  --ab-green: #6daa8b;
+  --ab-line: rgba(49,84,99,.11);
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #e8edeb;
+  color: var(--ab-ink);
+  font-family: Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+#root {
+  min-height: 100vh;
+}
+button,input {
+  font: inherit;
+}
+button {
+  cursor: pointer;
+}
+button:disabled {
+  cursor: not-allowed;
+  opacity: .52;
+}
+.abui-shell {
+  --aura-depth: 0;
+  max-width: 500px;
+  height: 100dvh;
+  min-height: 525px;
+  margin: 0 auto;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: linear-gradient(165deg,#f9fcfa 0%,#f0f5f2 53%,#f4f7f5 100%);
+  box-shadow: 0 12px 60px #12293212;
+  isolation: isolate;
+}
+.abui-shell:before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  inset: 90px -20% 22%;
+  background: radial-gradient(ellipse at 50% 31%,rgba(106,202,142,.23),rgba(125,206,178,.10) 42%,transparent 73%);
+  opacity: var(--aura-opacity);
+  transition: opacity .7s ease;
+}
+.abui-header {
+  height: 82px;
+  flex: none;
+  padding: 18px 29px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.abui-brand {
+  border: 0;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 0;
+  color: #34424c;
+  font-size: 22px;
+  letter-spacing: -.85px;
+  font-weight: 610;
+}
+.abui-brand img {
+  width: 47px;
+  height: 32px;
+  object-fit: cover;
+  object-position: center;
+  mix-blend-mode: multiply;
+}
+.abui-battery {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #688391;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .2px;
+}
+.abui-main {
+  min-height: 0;
+  flex: 1;
+  overflow: auto;
+  scrollbar-width: thin;
+  overscroll-behavior: contain;
+}
+.abui-page {
+  padding: 8px 29px 25px;
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+}
+.abui-page h1 {
+  font-size: 31px;
+  font-weight: 630;
+  letter-spacing: -1.05px;
+  line-height: 1.1;
+  margin: 4px 0 14px;
+  color: #344856;
+}
+.abui-boxpage {
+  gap: 15px;
+}
+.abui-main-card {
+  padding: 6px 0 8px;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.abui-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #5a7482;
+  font-size: 12px;
+  font-weight: 630;
+  padding: 0 3px;
+}
+.abui-dial-wrap {
+  margin: 6px auto 0;
+  text-align: center;
+}
+.abui-dial {
+  width: clamp(232px,66vw,308px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  position: relative;
+  margin: 0 auto;
+  touch-action: none;
+  outline-offset: 5px;
+  background: radial-gradient(circle at 40% 32%,rgba(255,255,255,.82),rgba(255,255,255,.24) 51%,transparent 70%);
+  box-shadow: 0 25px 55px rgba(51,118,107,.06),inset 0 2px 4px rgba(255,255,255,.28);
+}
+.abui-dial:focus-visible {
+  outline: 3px solid rgba(56,130,166,.40);
+}
+.abui-dial-svg {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  filter: drop-shadow(0 6px 7px rgba(43,113,131,.13));
+  pointer-events: none;
+}
+.abui-progress-arc {
+  transition: stroke-dasharray .11s ease-out;
+}
+.abui-dial-inner {
+  position: absolute;
+  inset: 20%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  pointer-events: none;
+}
+.abui-dial-inner small {
+  font-size: 10px;
+  letter-spacing: 2.3px;
+  font-weight: 690;
+  color: #829b9c;
+}
+.abui-dial-inner strong {
+  font-size: 58px;
+  line-height: 1.03;
+  font-weight: 470;
+  letter-spacing: -3px;
+  color: #2b4457;
+  font-variant-numeric: tabular-nums;
+}
+.abui-dial-inner strong span {
+  font-size: 21px;
+  font-weight: 420;
+  letter-spacing: -.5px;
+  margin-left: 2px;
+  color: #88a0a8;
+}
+.abui-toggle {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 91px;
+  height: 38px;
+  border: 1px solid rgba(93,135,138,.14);
+  border-radius: 40px;
+  padding: 0 14px;
+  background: linear-gradient(145deg,rgba(251,253,252,.96),rgba(216,231,228,.7));
+  box-shadow: 0 5px 13px rgba(45,86,87,.10),inset 0 1px 1px #fff9;
+  color: #77939a;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.1px;
+  transition: background .2s,box-shadow .2s,transform .2s;
+}
+.abui-toggle.on {
+  background: linear-gradient(135deg,#73bda8,#558fb4);
+  color: white;
+  box-shadow: 0 9px 20px rgba(43,116,143,.18),inset 0 1px 1px #ffffff42;
+  border-color: transparent;
+}
+.abui-toggle:active {
+  transform: scale(.95);
+}
+.abui-dial.disabled {
+  opacity: .55;
+}
+.abui-phone {
+  padding: 9px 1px 0;
+  margin: 0;
+  display: grid;
+  gap: 14px;
+}
+.abui-phone-header {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+.abui-phone-icon {
+  color: #5d929c;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(101,160,170,.085);
+}
+.abui-phone-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  flex: 1;
+}
+.abui-phone-copy strong {
+  font-size: 13px;
+  font-weight: 650;
+  color: #39546a;
+}
+.abui-phone-copy small {
+  font-size: 11px;
+  color: #91a4ab;
+  font-variant-numeric: tabular-nums;
+}
+.abui-phone-switch {
+  background: rgba(255,255,255,.70);
+  color: #39758c;
+  border: 1px solid rgba(81,143,163,.17);
+  border-radius: 30px;
+  padding: 9px 15px;
+  font-size: 12px;
+  font-weight: 650;
+  transition: background .2s;
+}
+.abui-phone-switch.active {
+  background: #e0f4ee;
+  border-color: #b2d9cc;
+  color: #347c70;
+}
+.abui-levels {
+  display: grid;
+  grid-template-columns: repeat(10,1fr);
+  gap: 5px;
+  width: 100%;
+  height: 9px;
+}
+.abui-levels span {
+  background: #dfe8e6;
+  border-radius: 10px;
+  transition: background .15s;
+}
+.abui-levels span.lit {
+  background: linear-gradient(110deg,#8bd6b3,#5bafad);
+}
+.abui-note {
+  font-size: 11px;
+  line-height: 1.45;
+  color: #7c919a;
+  margin: 0;
+}
+.abui-nav {
+  height: 71px;
+  flex: none;
+  display: flex;
+  justify-content: space-around;
+  padding: 5px 16px max(10px,env(safe-area-inset-bottom));
+  background: rgba(248,251,249,.94);
+  border-top: 1px solid rgba(66,104,117,.085);
+  backdrop-filter: blur(14px);
+}
+.abui-nav button {
+  min-width: 80px;
+  background: transparent;
+  border: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 3px;
+  color: #9aa9ad;
+}
+.abui-nav button.active {
+  color: #376e8b;
+}
+.abui-nav-icon {
+  font-size: 24px;
+  line-height: 1.1;
+}
+.abui-nav small {
+  font-size: 11px;
+  font-weight: 650;
+}
+.abui-modepage,.abui-morepage {
+  padding-top: 13px;
+}
+.abui-mode-list {
+  display: grid;
+  gap: 0;
+}
+.abui-mode {
+  display: grid;
+  grid-template-columns: 44px 1fr 27px;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  border: 0;
+  border-bottom: 1px solid var(--ab-line);
+  padding: 15px 3px;
+  background: transparent;
+  min-height: 76px;
+}
+.abui-mode.selected {
+  background: transparent;
+}
+.abui-mode-icon {
+  font-size: 24px;
+  color: #598ca3;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(104,151,169,.075);
+}
+.abui-mode strong,.abui-mode small {
+  display: block;
+}
+.abui-mode strong {
+  font-size: 14px;
+  font-weight: 660;
+  color: #354d60;
+}
+.abui-mode small {
+  font-size: 11px;
+  color: #9aabb2;
+  margin-top: 3px;
+  line-height: 1.3;
+}
+.abui-mode-check {
+  color: #6395a9;
+  font-size: 18px;
+  text-align: center;
+}
+.abui-subback {
+  border: 0;
+  background: transparent;
+  color: #517e95;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 7px 0;
+  align-self: flex-start;
+  font-size: 13px;
+}
+.abui-extra {
+  padding: 20px 0;
+  background: transparent;
+  border: 0;
+  display: grid;
+  gap: 20px;
+}
+.abui-extra h2 {
+  font-size: 16px;
+  color: #395468;
+  margin: 0;
+  font-weight: 640;
+}
+.abui-time {
+  font-size: 54px;
+  font-weight: 470;
+  color: #345f82;
+  text-align: center;
+  letter-spacing: -1.6px;
+  font-variant-numeric: tabular-nums;
+}
+.abui-timer-choices,.abui-timer-actions {
+  display: flex;
+  gap: 10px;
+}
+.abui-timer-choices button,.abui-timer-actions button {
+  flex: 1;
+  padding: 11px 8px;
+  background: rgba(251,253,252,.82);
+  border: 1px solid rgba(82,132,151,.16);
+  border-radius: 14px;
+  font-size: 12px;
+  color: #557b8c;
+  font-weight: 650;
+}
+.abui-timer-choices button.active {
+  background: rgba(98,161,182,.16);
+  color: #356785;
+  border-color: rgba(78,146,168,.25);
+}
+.abui-action {
+  border: 0;
+  border-radius: 25px;
+  padding: 13px 17px;
+  font-size: 13px;
+  font-weight: 650;
+  color: white;
+  background: linear-gradient(115deg,#5cb2a9,#4b84a7);
+}
+.abui-morepage h2 {
+  font-size: 16px;
+  font-weight: 660;
+  color: #3b586b;
+  margin: 0 0 8px;
+}
+.abui-morepage h2 small {
+  font-size: 11px;
+  font-weight: 500;
+  color: #89a0a9;
+}
+.abui-info-card {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  padding: 6px 0 19px;
+  border-bottom: 1px solid var(--ab-line);
+}
+.abui-data-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 0;
+  color: #7a949d;
+  font-size: 12px;
+}
+.abui-data-row strong {
+  font-weight: 620;
+  color: #455e6d;
+  text-align: right;
+}
+.abui-info-card .abui-action {
+  width: 100%;
+  margin: 10px 0;
+}
+.abui-morepage .abui-info-card .abui-note {
+  max-width: 330px;
+}
+.abui-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  background: rgba(24,49,61,.55);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+.abui-modal {
+  width: min(100%,390px);
+  border-radius: 22px;
+  background: #f9fcfa;
+  padding: 25px;
+  box-shadow: 0 19px 50px #102a3052;
+}
+.abui-modal-icon {
+  width: 35px;
+  height: 35px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #e3f3f1;
+  color: #568f96;
+  font-weight: 700;
+}
+.abui-modal h2 {
+  font-size: 19px;
+  color: #314d61;
+  margin: 15px 0 10px;
+}
+.abui-modal p {
+  font-size: 13px;
+  line-height: 1.55;
+  color: #68818d;
+}
+.abui-modal-actions {
+  display: flex;
+  gap: 9px;
+  margin-top: 20px;
+}
+.abui-modal-actions button {
+  border: 0;
+  border-radius: 12px;
+  padding: 12px;
+  flex: 1;
+  background: #e8f1f1;
+  color: #48738a;
+  font-weight: 650;
+}
+.abui-modal-actions button.primary {
+  background: #477f9b;
+  color: #fff;
+}
+.abui-message {
+  position: fixed;
+  bottom: 87px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 998;
+  border: 0;
+  border-radius: 15px;
+  background: #324e5d;
+  color: #fff;
+  font-size: 12px;
+  padding: 13px 16px;
+  max-width: min(370px,90vw);
+  box-shadow: 0 6px 20px rgba(33,73,91,.18);
+}
+.abui-message span {
+  margin-left: 8px;
+  font-weight: 700;
+}
+.abui-admin-page {
+  padding: 12px;
+}
+.abui-admin-page .aura-admin-page {
+  height: calc(100dvh - 180px);
+}
+.abui-back {
+  padding: 10px 12px;
+  background: rgba(98,154,176,.12);
+  color: #416f85;
+  border: 0;
+  border-radius: 12px;
+  margin: 0 0 10px;
+}
+@media(max-height:740px) {
+  .abui-header {
+    height: 65px;
+    padding-top: 10px;
+  }
+  .abui-page {
+    padding-top: 2px;
+    gap: 10px;
+  }
+  .abui-dial {
+    width: clamp(185px,47vh,252px);
+  }
+  .abui-dial-inner strong {
+    font-size: 45px;
+  }
+  .abui-nav {
+    height: 58px;
+    padding-top: 2px;
+  }
+  .abui-phone {
+    gap: 9px;
+  }
+}
+@media(max-width:355px) {
+  .abui-header {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+  .abui-page {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+  .abui-dial {
+    width: min(68vw,248px);
+  }
+  .abui-dial-inner strong {
+    font-size: 45px;
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  .abui-shell *,.abui-shell *:before,.abui-shell *:after {
+    transition: none!important;
+    animation: none!important;
+  }
+}

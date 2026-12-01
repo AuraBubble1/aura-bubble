@@ -1,0 +1,287 @@
+
+/* Theme selection and light appearance. */
+/* release — original complete wordmark, switchable system theme, monochrome power state. */
+.ab-complete-wordmark {
+  width: clamp(144px, 40vw, 178px);
+  height: auto;
+  max-height: 68px;
+  display: block;
+  object-fit: contain;
+  object-position: left center;
+  mix-blend-mode: normal!important;
+}
+.abui-brand {
+  padding: 0;
+  min-width: 0;
+}
+.abui-brand img.ab-complete-wordmark {
+  width: clamp(143px,40vw,174px);
+  height: auto;
+  object-fit: contain;
+  mix-blend-mode: normal;
+}
+.ab-off-wordmark {
+  width: min(61vw,220px);
+}
+.ab-theme-options {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 8px;
+  padding: 4px 0 3px;
+}
+.ab-theme-options button {
+  min-height: 42px;
+  border-radius: 28px;
+  color: inherit;
+  border: 1px solid rgba(123,150,164,.25);
+  background: transparent;
+  font-size: 12px;
+}
+.ab-theme-options button.active {
+  color: #b3e4f2;
+  border-color: #76adcb;
+  background: rgba(72,128,164,.15);
+}
+.ab-theme-choice {
+  padding-bottom: 20px;
+}
+.ab-device-off {
+  --off-bg: #0b1013;
+  height: 100dvh;
+  min-height: 540px;
+  transition: background .25s,color .25s;
+}
+.ab-off-dark {
+  --off-bg: #0b1013;
+  background: radial-gradient(ellipse at 50% 56%,#192127 0%,#0d1115 65%,#090d10 100%);
+  color: #f7f8f9;
+}
+.ab-off-light {
+  --off-bg: #f9fafb;
+  background: radial-gradient(ellipse at 50% 50%,#fff 0%,#f2f4f6 80%,#e7ebef 100%);
+  color: #35475b;
+}
+.ab-device-off-content {
+  gap: 23px;
+}
+.ab-device-drawing {
+  width: min(82vw,345px);
+  height: auto;
+  filter: none;
+}
+.ab-off-caption {
+  font-size: 11px;
+  line-height: 1.5;
+  text-align: center;
+  max-width: 275px;
+  letter-spacing: 1.5px;
+  color: inherit;
+  opacity: .72;
+  margin-top: -17px;
+}
+.ab-off-light .ab-press-ring {
+  stroke: #4276ad;
+}
+.ab-press-ring {
+  transform-origin: 175px 108px;
+  animation: abPress152 2.25s ease-out infinite;
+}
+.ab-press-ring-second {
+  animation-delay: 1.10s;
+}
+.ab-press-arrow {
+  animation: abArrow152 2.25s ease-in-out infinite;
+}
+@keyframes abPress152 {
+  0%,13% {
+    opacity: .85;
+    transform: scale(.65);
+  }
+  60% {
+    opacity: .2;
+    transform: scale(1.75);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.85);
+  }
+}
+@keyframes abArrow152 {
+  0%,100% {
+    opacity: .5;
+    transform: translateY(-7px);
+  }
+  44% {
+    opacity: 1;
+    transform: translateY(9px);
+  }
+  62% {
+    opacity: .85;
+    transform: translateY(5px);
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  .ab-press-ring,.ab-press-arrow {
+    animation: none!important;
+  }
+}
+/* Light is the fallback when OS appearance preference is unavailable.
+   The dark theme preserves the release professional studio styling. */
+html.ab-theme-light, html.ab-theme-light body,html.ab-theme-light #root {
+  background: #f5f7f9!important;
+  color: #344757;
+  color-scheme: light;
+}
+html.ab-theme-light .abui-shell {
+  background: radial-gradient(ellipse 92% 65% at 50% 46%,rgba(124,188,196,.11) 0%,transparent 65%),linear-gradient(158deg,#ffffff,#f3f7f8 60%,#f7f9fa);
+  color: #263b4b;
+}
+html.ab-theme-light .abui-header {
+  border-bottom: 1px solid rgba(70,99,114,.07);
+}
+html.ab-theme-light .abui-page h1,html.ab-theme-light .ab-home-heading,html.ab-theme-light .abui-morepage h2,html.ab-theme-light .abui-extra h2 {
+  color: #314b60;
+}
+html.ab-theme-light .ab-home-mode,html.ab-theme-light .abui-data-row,html.ab-theme-light .abui-note {
+  color: #78909d;
+}
+html.ab-theme-light .abui-dial {
+  background: radial-gradient(circle at 49% 39%,#fff 1%,#f3f7f9 52%,transparent 75%);
+  box-shadow: 0 17px 40px rgba(48,76,94,.055);
+}
+html.ab-theme-light .abui-dial-svg circle:first-of-type {
+  stroke: rgba(59,104,132,.12);
+}
+html.ab-theme-light .abui-dial-inner strong {
+  color: #31546e;
+}
+html.ab-theme-light .abui-dial-inner strong span,html.ab-theme-light .abui-dial-inner small {
+  color: #7e9aaa;
+}
+html.ab-theme-light .abui-card-top {
+  color: #7f96a3;
+}
+html.ab-theme-light .abui-toggle:not(.on) {
+  background: #f7fafb;
+  color: #758c9b;
+  border: 1px solid rgba(98,143,161,.18);
+}
+html.ab-theme-light .abui-phone-copy strong {
+  color: #39576a;
+}
+html.ab-theme-light .abui-phone-copy small {
+  color: #7e98a4;
+}
+html.ab-theme-light .abui-phone-icon {
+  color: #4c8d9d;
+}
+html.ab-theme-light .abui-levels span {
+  background: #dbe7e9;
+}
+html.ab-theme-light .abui-levels span.lit {
+  background: linear-gradient(110deg,#75babb,#588fae);
+}
+html.ab-theme-light .abui-phone-switch {
+  color: #357a95;
+  border: 1px solid rgba(70,123,148,.22);
+  background: #fff;
+}
+html.ab-theme-light .abui-phone-switch.active {
+  background: #d9f0f2;
+}
+html.ab-theme-light .abui-nav {
+  background: rgba(248,250,251,.96);
+  border-top: 1px solid rgba(64,95,110,.10);
+}
+html.ab-theme-light .abui-nav button {
+  color: #889da8;
+}
+html.ab-theme-light .abui-nav button.active {
+  color: #386f96;
+}
+html.ab-theme-light .abui-mode {
+  border-color: rgba(76,115,130,.11);
+}
+html.ab-theme-light .abui-mode strong,html.ab-theme-light .abui-data-row strong {
+  color: #37546b;
+}
+html.ab-theme-light .abui-mode small {
+  color: #819ba7;
+}
+html.ab-theme-light .abui-mode-icon {
+  color: #527d99;
+  border-color: rgba(96,141,164,.18);
+}
+html.ab-theme-light .abui-subback {
+  color: #417e9d;
+}
+html.ab-theme-light .abui-timer-choices button,html.ab-theme-light .abui-timer-actions button {
+  background: #fff;
+  color: #426e81;
+  border-color: rgba(70,120,141,.15);
+}
+html.ab-theme-light .abui-timer-choices button.active {
+  background: #e0eff3;
+  color: #346f88;
+  border-color: #a3cbd8;
+}
+html.ab-theme-light .abui-time {
+  color: #315c78;
+}
+html.ab-theme-light .abui-info-card {
+  border-color: rgba(80,117,131,.12);
+}
+html.ab-theme-light .abui-modal {
+  background: #fff;
+}
+html.ab-theme-light .abui-modal h2 {
+  color: #345368;
+}
+html.ab-theme-light .abui-modal p {
+  color: #718f9e;
+}
+html.ab-theme-light .abui-modal-actions button {
+  background: #e5edf2;
+  color: #416c83;
+}
+html.ab-theme-light .abui-modal-actions button.primary {
+  background: #477f9b;
+  color: #fff;
+}
+html.ab-theme-light .ab-connection-notice {
+  background: #e5f0f3;
+  border-color: #c5dce6;
+  color: #385365;
+}
+html.ab-theme-light .ab-theme-options button {
+  border-color: rgba(62,105,128,.20);
+  color: #647f8f;
+}
+html.ab-theme-light .ab-theme-options button.active {
+  background: #dcecf4;
+  border-color: #6eacc9;
+  color: #346b88;
+}
+@media(max-width:380px) {
+  .abui-brand img.ab-complete-wordmark {
+    width: 143px;
+  }
+  .ab-off-wordmark {
+    width: 205px;
+  }
+}
+/* Give the full original wordmark enough vertical breathing room. */
+.abui-header {
+  height: 88px;
+  padding-top: 11px;
+  padding-bottom: 11px;
+}
+@media(max-height:700px) {
+  .abui-header {
+    height: 69px;
+    padding-block: 5px;
+  }
+  .abui-brand img.ab-complete-wordmark {
+    width: 135px;
+  }
+}

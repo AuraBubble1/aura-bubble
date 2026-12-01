@@ -1,0 +1,527 @@
+
+/* Dark appearance and power-off scene. */
+/* AuraBubble interface — visual refinement, dark studio edition.
+   Flat composition rather than stacked dashboard panels; shared server state,
+   independent per-device navigation. The app never estimates acoustic dB gain. */
+:root {
+  color-scheme: dark;
+  --ab-ink: #edf4f6;
+  --ab-muted: #91a1ac;
+  --ab-line: rgba(215,235,240,.10);
+}
+html, body, #root {
+  background: #0a0d11;
+}
+body {
+  color: #e5eef2;
+}
+.abui-shell {
+  background: radial-gradient(ellipse 120% 63% at 49% 42%,rgba(34,75,81,calc(.16 + var(--aura-depth)*.11)) 0%,transparent 66%),
+    linear-gradient(160deg,#12181e 1%,#0e1418 53%,#090d11 100%);
+  box-shadow: none;
+  color: #eaf2f4;
+}
+.abui-shell:before {
+  display: none;
+}
+.abui-header {
+  height: 76px;
+  padding: 16px 25px 12px;
+  border-bottom: 1px solid rgba(238,250,255,.055);
+}
+.abui-brand {
+  color: #f2f5f6;
+  font-size: 22px;
+  font-weight: 540;
+  letter-spacing: -1px;
+  gap: 12px;
+  line-height: 1;
+}
+.abui-brand>span>em {
+  font-style: normal;
+  font-weight: 590;
+  color: #85bbd7;
+}
+.ab-header-right {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+.ab-connected {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+}
+.ab-connected span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #79baa9;
+  box-shadow: 0 0 0 4px rgba(110,202,171,.09);
+}
+.abui-battery {
+  color: #9dadb6;
+  font-size: 12px;
+  font-weight: 470;
+  gap: 6px;
+}
+.abui-page {
+  padding: 24px 27px 30px;
+  gap: 19px;
+}
+.abui-page h1 {
+  color: #eef4f6;
+  font-weight: 520;
+  font-size: 30px;
+  letter-spacing: -.95px;
+  margin: 3px 0 11px;
+}
+.ab-home-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 25px;
+  padding: 0 3px;
+  color: #eaf0f2;
+  font-size: 17px;
+  font-weight: 540;
+  letter-spacing: -.25px;
+}
+.ab-home-mode {
+  font-size: 12px;
+  color: #92a7b1;
+  font-weight: 500;
+  letter-spacing: .2px;
+}
+.ab-quiet-note {
+  padding: 3px;
+  font-size: 11px;
+  color: #d2aa7e;
+}
+.abui-boxpage {
+  gap: 18px;
+}
+.abui-main-card {
+  padding: 3px 0 9px;
+  background: none;
+}
+.abui-card-top {
+  padding: 0 4px;
+  justify-content: center;
+  font-size: 10px;
+  color: #8ca2af;
+  letter-spacing: 2.5px;
+  font-weight: 560;
+}
+.abui-dial-wrap {
+  margin: 0 auto;
+}
+.abui-dial {
+  width: clamp(226px,64vw,306px);
+  background: radial-gradient(circle at 49% 39%,#1a2830 1%,#152129 49%,#10191f 74%,transparent 75%);
+  box-shadow: 0 22px 57px rgba(0,0,0,.21),inset 0 0 1px rgba(205,242,243,.05);
+}
+.abui-dial-svg {
+  filter: drop-shadow(0 3px 6px rgba(93,177,194,.16));
+}
+.abui-dial-svg circle:first-of-type {
+  stroke: rgba(161,191,198,.12);
+}
+.abui-dial-svg circle:last-of-type {
+  stroke-opacity: .17;
+}
+.abui-dial-inner {
+  inset: 20%;
+  gap: 10px;
+}
+.abui-dial-inner small {
+  color: #a5b8c1;
+  font-size: 10px;
+  font-weight: 520;
+  letter-spacing: 2.9px;
+}
+.abui-dial-inner strong {
+  color: #f2f7f8;
+  font-size: 58px;
+  font-weight: 390;
+  letter-spacing: -3px;
+}
+.abui-dial-inner strong span {
+  color: #93aab5;
+  font-size: 19px;
+}
+.abui-toggle,.abui-toggle.on {
+  height: 43px;
+  min-width: 106px;
+  border-radius: 100px;
+  padding: 0 15px;
+  font-size: 10px;
+  font-weight: 630;
+  gap: 9px;
+  color: #becdd1;
+  background: linear-gradient(145deg,#24343c,#19252d);
+  border: 1px solid rgba(191,225,226,.10);
+  box-shadow: inset 0 1px 0 rgba(243,255,255,.12),0 7px 23px rgba(0,0,0,.18);
+}
+.abui-toggle.on {
+  color: #f1fffe;
+  background: linear-gradient(125deg,#4b9e9d,#406f97);
+  border-color: rgba(191,255,255,.15);
+  box-shadow: 0 7px 23px rgba(25,102,126,.16),inset 0 1px 0 rgba(245,255,255,.23);
+}
+.abui-toggle:focus-visible,.abui-dial:focus-visible,button:focus-visible {
+  outline: 2px solid #88c7d8;
+  outline-offset: 4px;
+}
+.abui-dial.disabled {
+  opacity: .48;
+}
+.abui-phone {
+  padding: 8px 2px 4px;
+  gap: 15px;
+}
+.abui-phone-header {
+  gap: 12px;
+}
+.abui-phone-icon {
+  color: #9cc8ce;
+  background: transparent;
+  border: 1px solid rgba(146,201,207,.22);
+  border-radius: 50%;
+  width: 38px;
+  height: 38px;
+}
+.abui-phone-copy strong {
+  color: #e4eef2;
+  font-size: 13px;
+  font-weight: 560;
+}
+.abui-phone-copy small {
+  color: #95a8b2;
+  font-size: 11px;
+}
+.abui-phone-switch,.abui-phone-switch.active {
+  background: transparent;
+  color: #9dcede;
+  border: 1px solid rgba(149,208,219,.28);
+  font-weight: 550;
+  font-size: 12px;
+  min-width: 77px;
+}
+.abui-phone-switch.active {
+  background: rgba(75,150,151,.15);
+}
+.abui-levels {
+  height: 7px;
+  gap: 6px;
+}
+.abui-levels span {
+  background: #283239;
+  border-radius: 20px;
+}
+.abui-levels span.lit {
+  background: linear-gradient(110deg,#77c4b9,#4d8db2);
+}
+.abui-note {
+  color: #98aab2;
+  font-size: 11.5px;
+  line-height: 1.55;
+}
+.abui-nav {
+  background: rgba(11,16,20,.94);
+  border-top: 1px solid rgba(212,231,235,.085);
+  padding: 7px 12px max(11px,env(safe-area-inset-bottom));
+  height: 70px;
+  box-shadow: none;
+}
+.abui-nav button {
+  color: #788e9a;
+  gap: 5px;
+  background: transparent;
+  border: 0;
+  min-height: 48px;
+}
+.abui-nav button.active {
+  color: #90c9da;
+}
+.abui-nav-icon {
+  line-height: 0;
+  display: grid;
+  place-items: center;
+  width: 27px;
+  height: 27px;
+}
+.abui-nav button small {
+  font-size: 11px;
+  font-weight: 550;
+  letter-spacing: .1px;
+}
+.abui-mode-list {
+  margin-top: 5px;
+}
+.abui-mode {
+  border-color: rgba(210,232,234,.085);
+  min-height: 77px;
+  grid-template-columns: 39px 1fr 25px;
+  padding: 13px 1px;
+  gap: 15px;
+}
+.abui-mode-icon {
+  color: #88bdcb;
+  background: none;
+  border: 1px solid rgba(116,170,188,.20);
+  border-radius: 50%;
+  width: 38px;
+  height: 38px;
+}
+.abui-mode strong {
+  color: #eaf1f4;
+  font-weight: 550;
+  font-size: 14px;
+}
+.abui-mode small {
+  color: #8b9da8;
+  font-size: 11px;
+  line-height: 1.4;
+}
+.abui-mode-check {
+  color: #8dbacd;
+  display: grid;
+  place-items: center;
+}
+.abui-subback {
+  color: #8ebfce;
+  font-size: 13px;
+}
+.abui-extra h2,.abui-morepage h2 {
+  color: #e0eef2;
+  font-weight: 530;
+}
+.abui-morepage h2 small {
+  color: #8ea4ad;
+}
+.abui-info-card {
+  border-color: rgba(210,230,238,.09);
+}
+.abui-data-row {
+  color: #9badb5;
+  font-size: 13px;
+}
+.abui-data-row strong {
+  color: #dce9ec;
+  font-weight: 520;
+}
+.abui-time {
+  color: #f2f8fa;
+  font-weight: 410;
+}
+.abui-timer-choices button,.abui-timer-actions button {
+  color: #c1d1d8;
+  border-color: rgba(179,209,220,.15);
+  background: #192329;
+  border-radius: 16px;
+  font-weight: 520;
+  min-height: 48px;
+}
+.abui-timer-choices button.active {
+  background: #263e49;
+  color: #a6dfe9;
+  border-color: rgba(145,201,216,.36);
+}
+.abui-action {
+  background: linear-gradient(115deg,#448e93,#426e99);
+  border-radius: 100px;
+  color: #fff;
+  min-height: 50px;
+  font-weight: 570;
+  box-shadow: 0 8px 23px rgba(13,55,67,.16);
+}
+.abui-modal-backdrop {
+  background: rgba(0,0,0,.74);
+  backdrop-filter: blur(8px);
+}
+.abui-modal {
+  background: #1b252b;
+  border: 1px solid rgba(197,229,232,.12);
+  border-radius: 23px;
+  padding: 24px;
+  box-shadow: 0 22px 70px rgba(0,0,0,.4);
+}
+.abui-modal-icon {
+  background: #253a40;
+  color: #9ad5d7;
+}
+.abui-modal h2 {
+  color: #eef5f6;
+}
+.abui-modal p {
+  color: #aabcc5;
+}
+.abui-modal-actions button {
+  background: #2a3941;
+  color: #d4e3e6;
+}
+.abui-modal-actions button.primary {
+  background: linear-gradient(120deg,#427f92,#4f9b9b);
+  color: #f8ffff;
+}
+.abui-message {
+  bottom: 84px;
+  background: #25343b;
+  border: 1px solid rgba(173,214,225,.14);
+  color: #e5eff2;
+  border-radius: 14px;
+  font-size: 12px;
+}
+.ab-connection-notice {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  background: rgba(66,93,103,.20);
+  border-bottom: 1px solid rgba(131,183,194,.14);
+  padding: 10px 26px;
+  color: #d8e9ee;
+  font-size: 12px;
+  line-height: 1.35;
+}
+.ab-connection-notice span {
+  flex: 1;
+}
+.ab-connection-notice button {
+  background: transparent;
+  border: 1px solid rgba(154,204,217,.38);
+  border-radius: 100px;
+  padding: 7px 12px;
+  color: #abdae6;
+}
+/* The entire interface disappears when the optocoupler confirms power OFF. */
+.ab-device-off {
+  min-height: 100dvh;
+  width: 100%;
+  color: #f6f8f9;
+  background: radial-gradient(ellipse at 50% 43%,#192126 0%,#0b0e11 64%,#080a0d 100%);
+  display: grid;
+  place-items: center;
+}
+.ab-device-off-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  max-width: 500px;
+  width: 100%;
+  padding: 24px;
+}
+.ab-device-drawing {
+  width: min(100%,365px);
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 14px 25px rgba(0,0,0,.3));
+}
+.ab-off-caption {
+  font-size: 11px;
+  letter-spacing: 2.1px;
+  color: #a7b5bb;
+  font-weight: 550;
+  margin-top: -7px;
+}
+.ab-press-ring {
+  transform-origin: 179.5px 92px;
+  animation: abPress 2.2s ease-out infinite;
+}
+.ab-press-arrow {
+  animation: abBounce 2.2s ease-in-out infinite;
+}
+.ab-off-reconnect {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-top: 45px;
+  color: #b9cbd2;
+  font-size: 14px;
+}
+@keyframes abPress {
+  0%,15% {
+    opacity: .55;
+    transform: scale(.7);
+  }
+  55% {
+    opacity: .05;
+    transform: scale(2);
+  }
+  90%,100% {
+    opacity: 0;
+    transform: scale(2);
+  }
+}
+@keyframes abBounce {
+  0%,100% {
+    transform: translateY(-5px);
+    opacity: .55;
+  }
+  45% {
+    transform: translateY(3px);
+    opacity: 1;
+  }
+}
+/* Keep the hidden advanced controls legible without forcing dark legacy widgets. */
+.abui-admin-page {
+  background: #eaf0f2;
+  color: #2a4a5e;
+}
+.abui-admin-page .abui-back {
+  background: #e0ebf0;
+  color: #315c71;
+}
+@media (max-width:380px) {
+  .abui-header {
+    padding-inline: 20px;
+  }
+  .abui-page {
+    padding-inline: 20px;
+  }
+  .abui-brand {
+    font-size: 20px;
+    gap: 9px;
+  }
+  .abui-dial {
+    width: min(72vw,284px);
+  }
+  .abui-dial-inner strong {
+    font-size: 51px;
+  }
+  .abui-page {
+    gap: 15px;
+  }
+}
+@media (max-height:700px) {
+  .abui-header {
+    height: 60px;
+    padding-block: 10px;
+  }
+  .abui-page {
+    padding-top: 10px;
+    gap: 12px;
+  }
+  .abui-dial {
+    width: min(53vh,65vw,250px);
+  }
+  .abui-dial-inner strong {
+    font-size: 46px;
+  }
+  .abui-nav {
+    height: 60px;
+  }
+  .abui-main-card {
+    padding: 0;
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  .ab-press-ring,.ab-press-arrow {
+    animation: none;
+  }
+}
